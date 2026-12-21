@@ -1,12 +1,20 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 
 const PHRASES = [
   "Хо-хо-хо! 🎅",
-  "Зул сарын мэнд! 🎄",
+  "Өвлийн өвгөн ирлээ! 🎄",
   "Бэлэг хүлээж байна! 🎁",
-  "Чамд зориулав ✨",
+  "Чамд зориулав ❤️",
+];
+
+const SPARKLES = [
+  { l: "6%", t: "10%", d: 0, s: "text-2xl" },
+  { l: "82%", t: "6%", d: 0.9, s: "text-3xl" },
+  { l: "90%", t: "52%", d: 1.7, s: "text-xl" },
+  { l: "2%", t: "56%", d: 2.4, s: "text-xl" },
 ];
 
 export default function Hero() {
@@ -14,98 +22,75 @@ export default function Hero() {
   const [n, setN] = useState(0);
 
   return (
-    <div className="relative mt-6 hidden h-72 w-full max-w-sm select-none lg:block">
-      {/* Мод */}
-      <motion.div
-        className="absolute bottom-0 left-0 origin-bottom"
-        animate={{ rotate: [-1.5, 1.5, -1.5] }}
-        transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-      >
-        <motion.span
-          whileHover={{ scale: 1.08 }}
-          transition={{ type: "spring", stiffness: 300, damping: 12 }}
-          className="block cursor-pointer text-[9rem] leading-none drop-shadow-xl"
-        >
-          🎄
-        </motion.span>
-      </motion.div>
-
-      {/* Santa */}
-      <motion.div
-        className="absolute bottom-2 right-2"
-        animate={{ y: [0, -10, 0] }}
-        transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-      >
-        <motion.button
-          onHoverStart={() => setShow(true)}
-          onHoverEnd={() => setShow(false)}
-          onClick={() => {
-            setN((v) => (v + 1) % PHRASES.length);
-            setShow(true);
-          }}
-          whileHover={{ scale: 1.1, rotate: -5 }}
-          whileTap={{ scale: 0.88, y: -28 }}
-          transition={{ type: "spring", stiffness: 300, damping: 10 }}
-          aria-label="Santa"
-          className="block cursor-pointer text-[8rem] leading-none drop-shadow-xl"
-        >
-          🎅
-        </motion.button>
-
-        <AnimatePresence mode="wait">
-          {show && (
-            <motion.div
-              key={n}
-              initial={{ opacity: 0, scale: 0.6, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: 6 }}
-              transition={{ type: "spring", stiffness: 300, damping: 16 }}
-              className="absolute -top-2 right-full mr-2 whitespace-nowrap rounded-2xl rounded-br-sm bg-white px-3 py-1.5 text-sm font-bold text-[#9d1b27] shadow-lg"
-            >
-              {PHRASES[n]}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-
-      {/* Од */}
-      <motion.span
-        className="absolute right-10 top-0 text-4xl"
-        animate={{
-          opacity: [0.4, 1, 0.4],
-          scale: [0.9, 1.2, 0.9],
-          rotate: [0, 20, 0],
-        }}
-        transition={{ repeat: Infinity, duration: 2.4 }}
-      >
-        ⭐
-      </motion.span>
-
-      {/* Хөвж буй цасан ширхэг */}
-      {[
-        { l: "8%", t: "6%", d: 0 },
-        { l: "42%", t: "14%", d: 0.8 },
-        { l: "70%", t: "36%", d: 1.6 },
-      ].map((f, i) => (
+    <div className="relative mx-auto mt-6 aspect-square w-60 select-none sm:w-72 lg:mx-0 lg:w-80">
+      {/* Хөвж буй гоёл */}
+      {SPARKLES.map((s, i) => (
         <motion.span
           key={i}
-          className="absolute text-2xl text-white/80"
-          style={{ left: f.l, top: f.t }}
+          aria-hidden
+          className={`absolute ${s.s}`}
+          style={{ left: s.l, top: s.t }}
           animate={{
-            y: [0, 14, 0],
-            rotate: [0, 180, 360],
+            y: [0, -10, 0],
+            rotate: [0, 20, 0],
             opacity: [0.5, 1, 0.5],
+            scale: [0.9, 1.15, 0.9],
           }}
           transition={{
             repeat: Infinity,
-            duration: 6,
-            delay: f.d,
+            duration: 3.2,
+            delay: s.d,
             ease: "easeInOut",
           }}
         >
-          ❄
+          {i % 2 ? "❄" : "✨"}
         </motion.span>
       ))}
+
+      {/* Өвлийн өвгөн */}
+      <motion.button
+        onHoverStart={() => setShow(true)}
+        onHoverEnd={() => setShow(false)}
+        onClick={() => {
+          setN((v) => (v + 1) % PHRASES.length);
+          setShow(true);
+        }}
+        animate={{ y: [0, -10, 0], rotate: [-1.5, 1.5, -1.5] }}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.92, y: -24 }}
+        transition={{
+          y: { repeat: Infinity, duration: 4, ease: "easeInOut" },
+          rotate: { repeat: Infinity, duration: 5, ease: "easeInOut" },
+          default: { type: "spring", stiffness: 300, damping: 12 },
+        }}
+        aria-label="Өвлийн өвгөн"
+        className="absolute inset-0 cursor-pointer drop-shadow-[0_18px_24px_rgba(60,10,10,0.35)]"
+      >
+        <Image
+          src="/santa.png"
+          alt="Өвлийн өвгөн"
+          width={840}
+          height={840}
+          priority
+          className="pointer-events-none h-full w-full"
+        />
+      </motion.button>
+
+      {/* Ярианы үүл */}
+      <AnimatePresence mode="wait">
+        {show && (
+          <motion.div
+            key={n}
+            initial={{ opacity: 0, scale: 0.6, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 6 }}
+            transition={{ type: "spring", stiffness: 300, damping: 16 }}
+            className="pointer-events-none absolute -top-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-3.5 py-1.5 text-sm font-bold text-[#9d1b27] shadow-lg"
+          >
+            {PHRASES[n]}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
