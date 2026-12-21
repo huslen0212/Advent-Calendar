@@ -1,0 +1,115 @@
+"use client";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import confetti from "canvas-confetti";
+import Image from "next/image";
+import Door from "./Door";
+import { days } from "@/data/days";
+import { TILES } from "../../data/tiles";
+import { useOpened } from "./useOpened";
+import { useToday } from "./useToday";
+
+export default function Calendar() {
+  const [opened, markOpened] = useOpened();
+  const [selected, setSelected] = useState<number | null>(null);
+  const currentDay = useToday();
+
+  function handleOpen(day: number) {
+    if (day > currentDay) return;
+    if (!opened.includes(day)) {
+      markOpened(day);
+      confetti({
+        particleCount: 140,
+        spread: 90,
+        origin: { y: 0.6 },
+        colors: ["#9d1b27", "#2f6b40", "#ebc9a3", "#facc15", "#ffffff"],
+      });
+    }
+    setSelected(day);
+  }
+
+  const content = days.find((d) => d.day === selected);
+
+  return (
+    <>
+      <div className="grid grid-cols-4 gap-2 md:grid-cols-6 md:auto-rows-[78px] md:gap-2.5 lg:auto-rows-[84px]">
+        {TILES.map((t, i) => (
+          <Door
+            key={t.day}
+            tile={t}
+            index={i}
+            isOpen={opened.includes(t.day)}
+            locked={t.day > currentDay}
+            isToday={t.day === currentDay}
+            onClick={() => handleOpen(t.day)}
+          />
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {content && (
+          <motion.div
+            key="overlay"
+            className="fixed inset-0 z-50 grid place-items-center bg-[#3a0509]/70 p-4 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelected(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.6, rotate: -4, opacity: 0, y: 40 }}
+              animate={{ scale: 1, rotate: 0, opacity: 1, y: 0 }}
+              exit={{ scale: 0.85, opacity: 0, y: 20 }}
+              transition={{ type: "spring", stiffness: 220, damping: 18 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-sm overflow-hidden rounded-[28px] bg-[#fbf0e6] text-center shadow-2xl"
+            >
+              <div className="tile tile-red-stripe h-3 rounded-none" />
+
+              <div className="p-8">
+                <button
+                  onClick={() => setSelected(null)}
+                  aria-label="Хаах"
+                  className="absolute right-4 top-6 grid h-8 w-8 place-items-center rounded-full bg-[#9d1b27]/10 text-[#9d1b27] transition hover:bg-[#9d1b27]/20"
+                >
+                  ✕
+                </button>
+
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#9d1b27]/70">
+                  12-р сарын {content.day}
+                </p>
+
+                <motion.div
+                  initial={{ scale: 0, rotate: -30 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ delay: 0.15, type: "spring", stiffness: 200 }}
+                  className="my-3 text-6xl"
+                >
+                  🎁
+                </motion.div>
+
+                <h2 className="text-2xl font-extrabold text-[#7d1520]">
+                  {content.title}
+                </h2>
+
+                {content.image && (
+                  <Image
+                    src={content.image}
+                    alt={content.title}
+                    width={400}
+                    height={300}
+                    className="mt-4 w-full rounded-2xl object-cover shadow"
+                  />
+                )}
+
+                <p className="mt-3 leading-relaxed text-[#3a1a1d]/85">
+                  {content.message}
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

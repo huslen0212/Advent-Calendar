@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html,
+body {
+  min-height: 100%;
+}
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: #8f0f1b;
+  color: #2a0d10;
+  -webkit-font-smoothing: antialiased;
+}
+.font-display {
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ===== Хаалганы хээнүүд ===== */
+.tile {
+  border-radius: 14px;
+  box-shadow:
+    0 6px 14px rgba(60, 10, 10, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.tile-number {
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Хар ногоон, цэгтэй */
+.tile-gd {
+  background-color: #1d4a30;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 2px),
+    radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 2px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+/* Хар ногоон, хээгүй */
+.tile-gd-plain {
+  background-color: #163d27;
+  background-image: radial-gradient(
+    circle at 30% 20%,
+    rgba(255, 255, 255, 0.12),
+    transparent 60%
+  );
+}
+/* Улаан, цэгтэй */
+.tile-red {
+  background-color: #9d1b27;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.15) 1.6px,
+    transparent 2.2px
+  );
+  background-size: 14px 14px;
+}
+/* Улаан, судалтай */
+.tile-red-stripe {
+  background-color: #a8222e;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.13) 0 6px,
+    transparent 6px 12px
+  );
+}
+/* Улаан, зигзаг */
+.tile-red-chev {
+  background-color: #a01d29;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.12) 25%, transparent 25%);
+  background-size: 22px 22px;
+}
+/* Ногоон, судалтай */
+.tile-green {
+  background-color: #2f6b40;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.13) 0 6px,
+    transparent 6px 12px
+  );
+}
+/* Ногоон, зигзаг */
+.tile-green-chev {
+  background-color: #2a6a3c;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.12) 25%, transparent 25%);
+  background-size: 22px 22px;
+}
+/* Крем (шаргал хүрэн) */
+.tile-cream {
+  background-color: #ebc9a3;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.4) 1.5px,
+    transparent 2.2px
+  );
+  background-size: 16px 16px;
+}
+
+/* Хаалганы ард */
+.tile-inside {
+  background: radial-gradient(circle at 50% 40%, #fffaf0, #f6e2c4);
+  box-shadow:
+    inset 0 6px 14px rgba(90, 40, 20, 0.35),
+    inset 0 0 0 2px rgba(157, 27, 39, 0.25);
+}
+
+/* Өнөөдрийн хаалганы гэрэлтэлт */
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px 2px rgba(250, 204, 21, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 24px 8px rgba(250, 204, 21, 0.95);
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.today-glow {
+  animation: glow 2s ease-in-out infinite;
 }
+
+/* Bento
