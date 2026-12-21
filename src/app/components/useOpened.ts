@@ -3,6 +3,10 @@ import { useMemo, useSyncExternalStore } from "react";
 const KEY = "opened";
 const listeners = new Set<() => void>();
 
+function emit() {
+  listeners.forEach((l) => l());
+}
+
 function subscribe(callback: () => void) {
   listeners.add(callback);
   window.addEventListener("storage", callback);
@@ -32,10 +36,15 @@ export function useOpened() {
   }, [raw]);
 
   function markOpened(day: number) {
-    const next = [...opened, day];
-    localStorage.setItem(KEY, JSON.stringify(next));
-    listeners.forEach((l) => l());
+    if (opened.includes(day)) return;
+    localStorage.setItem(KEY, JSON.stringify([...opened, day]));
+    emit();
   }
 
-  return [opened, markOpened] as const;
+  function reset() {
+    localStorage.removeItem(KEY);
+    emit();
+  }
+
+  return [opened, markOpened, reset] as const;
 }
