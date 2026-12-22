@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import confetti from "canvas-confetti";
 import Image from "next/image";
 import Door from "./Door";
+import MemoryGame from "./MemoryGame";
 import Puzzle from "./Puzzle";
 import { days } from "@/data/days";
 import { TILES } from "@/data/tiles";
@@ -100,6 +101,10 @@ export default function Calendar() {
                       ratio={content.ratio}
                       message={content.message}
                     />
+                  </div>
+                ) : content.game === "memory" ? (
+                  <div className="mt-4">
+                    <MemoryGame message={content.message} />
                   </div>
                 ) : (
                   <>

@@ -177,7 +177,6 @@ export default function Puzzle({
 
       {!solved ? (
         <div className="mt-3 flex items-center justify-between text-sm font-bold text-[#7d1520]">
-          <span>Нүүдэл: {moves}</span>
           <div className="flex gap-2"></div>
         </div>
       ) : (
@@ -187,9 +186,7 @@ export default function Puzzle({
           transition={{ type: "spring", stiffness: 220, damping: 16 }}
           className="mt-4"
         >
-          <p className="text-lg font-extrabold text-[#7d1520]">
-            🎉 Эвлүүллээ! {moves} нүүдэлд
-          </p>
+          <p className="text-lg font-extrabold text-[#7d1520]">🎉 Эвлүүллээ!</p>
           {message && (
             <p className="mt-2 leading-relaxed text-[#3a1a1d]/85">{message}</p>
           )}

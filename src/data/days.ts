@@ -3,9 +3,10 @@ export type DayContent = {
   title: string;
   message: string;
   image?: string;
-  game?: "puzzle";
+  game?: "puzzle" | "memory";
   ratio?: number;
 };
+
 export const days: DayContent[] = [
   {
     day: 1,
@@ -15,5 +16,12 @@ export const days: DayContent[] = [
     image: "/puzzle.jpg",
     game: "puzzle",
     ratio: 4 / 3,
+  },
+
+  {
+    day: 2,
+    title: "Хос олох тоглоом",
+    message: "Гурван түвшнийг бүгдийг давлаа, чи ухаантай юм аа 💖",
+    game: "memory",
   },
 ];
