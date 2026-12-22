@@ -33,6 +33,63 @@ body {
   font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
 }
 
+.door-premium {
+  isolation: isolate;
+  filter: drop-shadow(0 8px 8px rgba(55, 10, 12, 0.22));
+  transition:
+    filter 240ms ease,
+    transform 240ms ease;
+}
+
+.door-premium:hover {
+  filter: drop-shadow(0 13px 12px rgba(55, 10, 12, 0.34));
+}
+
+.door-premium::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 30;
+  border: 1px solid rgba(255, 240, 190, 0.42);
+  border-radius: 10px;
+  pointer-events: none;
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.08);
+}
+
+.game-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 14px;
+  border: 1px solid rgba(157, 27, 39, 0.12);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(250, 204, 21, 0.16), transparent 28%),
+    linear-gradient(145deg, rgba(255, 250, 240, 0.96), rgba(246, 226, 196, 0.82));
+  box-shadow:
+    0 18px 35px -24px rgba(74, 18, 22, 0.55),
+    inset 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.game-panel::before,
+.game-panel::after {
+  content: "✦";
+  position: absolute;
+  color: rgba(157, 27, 39, 0.14);
+  font-size: 28px;
+  pointer-events: none;
+}
+
+.game-panel::before {
+  right: 10px;
+  top: 6px;
+}
+
+.game-panel::after {
+  left: 8px;
+  bottom: 4px;
+  font-size: 18px;
+}
+
 /* ===== Хаалганы хээнүүд ===== */
 .tile {
   border-radius: 14px;
