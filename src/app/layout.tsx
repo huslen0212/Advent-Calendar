@@ -10,7 +10,7 @@ const body = Nunito({
 
 export const metadata: Metadata = {
   title: "Advent Calendar 🎄",
-  description: "Чамд зориулсан 24 өдрийн бэлэг",
+  description: "Хайрдаа зориулсан 24 өдрийн бэлэг",
 };
 
 export default function RootLayout({

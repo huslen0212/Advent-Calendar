@@ -10,6 +10,25 @@ body {
   color: #2a0d10;
   -webkit-font-smoothing: antialiased;
 }
+
+.snow-ground {
+  position: fixed;
+  z-index: 44;
+  left: -2%;
+  right: -2%;
+  bottom: -10px;
+  height: 24px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 8% 20%, #fff 0 16px, transparent 17px),
+    radial-gradient(ellipse at 24% 35%, #f9fcff 0 19px, transparent 20px),
+    radial-gradient(ellipse at 43% 10%, #fff 0 15px, transparent 16px),
+    radial-gradient(ellipse at 63% 30%, #f9fcff 0 22px, transparent 23px),
+    radial-gradient(ellipse at 82% 18%, #fff 0 17px, transparent 18px),
+    linear-gradient(to bottom, transparent 8px, #fafdff 9px);
+  filter: drop-shadow(0 -2px 4px rgba(255, 255, 255, 0.32));
+}
+
 .font-display {
   font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
 }

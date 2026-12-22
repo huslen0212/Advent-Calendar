@@ -4,13 +4,13 @@ import { AnimatePresence, motion } from "motion/react";
 import confetti from "canvas-confetti";
 import Image from "next/image";
 import Door from "./Door";
-import MemoryGame from "./MemoryGame";
-import Puzzle from "./Puzzle";
-import ScratchCards from "./ScratchCards";
+import MemoryGame from "../games/MemoryGame";
+import Puzzle from "../games/Puzzle";
+import ScratchCards from "../games/ScratchCards";
 import { days } from "@/data/days";
 import { TILES } from "@/data/tiles";
-import { useOpened } from "./useOpened";
-import { useToday, useTodayISO } from "./useToday";
+import { useOpened } from "../hooks/useOpened";
+import { useToday, useTodayISO } from "../hooks/useToday";
 
 export default function Calendar() {
   const [opened, markOpened] = useOpened();

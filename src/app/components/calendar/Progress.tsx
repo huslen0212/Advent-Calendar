@@ -2,8 +2,8 @@
 import { useEffect } from "react";
 import { motion } from "motion/react";
 import { TILES } from "@/data/tiles";
-import { useOpened } from "./useOpened";
-import { useToday } from "./useToday";
+import { useOpened } from "../hooks/useOpened";
+import { useToday } from "../hooks/useToday";
 
 const TOTAL = TILES.length;
 

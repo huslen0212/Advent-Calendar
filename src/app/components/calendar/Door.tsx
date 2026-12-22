@@ -217,6 +217,14 @@ export default function Door({
           }}
           className={`tile ${tile.variant} absolute inset-0 grid place-items-center`}
         >
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-1 right-1 top-0 h-3 rounded-b-full bg-white/95 shadow-[0_3px_5px_rgba(255,255,255,0.38)]"
+            style={{
+              clipPath:
+                "polygon(0 0,100% 0,100% 42%,92% 58%,84% 38%,76% 67%,66% 43%,55% 72%,43% 38%,31% 64%,19% 43%,8% 68%,0 48%)",
+            }}
+          />
           {/* Гялбаа (хулганыг дагана) */}
           <motion.div
             aria-hidden
