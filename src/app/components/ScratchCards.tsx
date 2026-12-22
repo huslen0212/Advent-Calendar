@@ -9,7 +9,7 @@ const DEFAULT_PRIZES: Prize[] = [
   {
     emoji: "🚫",
     title: "Хоосон хэхэ",
-    note: "Хаана, юу идэхээ чи шийд!",
+    note: "Миний хайр азгүй байлаа",
   },
   {
     emoji: "🍬",
