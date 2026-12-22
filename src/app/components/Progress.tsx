@@ -1,15 +1,16 @@
 "use client";
 import { useEffect } from "react";
 import { motion } from "motion/react";
+import { TILES } from "@/data/tiles";
 import { useOpened } from "./useOpened";
 import { useToday } from "./useToday";
 
-const TOTAL = 24;
+const TOTAL = TILES.length;
 
 export default function Progress() {
   const [opened, , reset] = useOpened();
   const today = useToday();
-  const waiting = today >= 1 && today <= TOTAL && !opened.includes(today);
+  const waiting = TILES.some((t) => t.day === today) && !opened.includes(today);
 
   // ?reset холбоосоор орвол хаалгуудыг хаана
   useEffect(() => {

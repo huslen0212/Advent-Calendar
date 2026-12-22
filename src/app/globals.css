@@ -33,7 +33,9 @@ body {
     radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 2px),
     radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 2px);
   background-size: 16px 16px;
-  background-position: 0 0, 8px 8px;
+  background-position:
+    0 0,
+    8px 8px;
 }
 /* Хар ногоон, хээгүй */
 .tile-gd-plain {
@@ -119,4 +121,7 @@ body {
   animation: glow 2s ease-in-out infinite;
 }
 
-/* Bento
+.bento-tile {
+  grid-column: var(--col);
+  grid-row: var(--row);
+}

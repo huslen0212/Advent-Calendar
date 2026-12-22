@@ -152,7 +152,7 @@ export default function Door({
         whileTap={{ scale: 0.95 }}
         transition={{ type: "spring", stiffness: 300, damping: 18 }}
         aria-label={`${tile.day}-р хаалга`}
-        className={`relative block h-full w-full rounded-[14px] max-md:aspect-square ${
+        className={`relative block h-full w-full rounded-[14px] ${
           isToday && !isOpen ? "today-glow" : ""
         }`}
         style={{ perspective: 900 }}

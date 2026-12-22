@@ -32,18 +32,20 @@ export default function Calendar() {
 
   return (
     <>
-      <div className="grid grid-cols-4 gap-2 md:grid-cols-6 md:auto-rows-[78px] md:gap-2.5 lg:auto-rows-[84px]">
-        {TILES.map((t, i) => (
-          <Door
-            key={t.day}
-            tile={t}
-            index={i}
-            isOpen={opened.includes(t.day)}
-            locked={t.day > currentDay}
-            isToday={t.day === currentDay}
-            onClick={() => handleOpen(t.day)}
-          />
-        ))}
+      <div className="mx-auto w-full max-w-[560px] rounded-[28px] bg-[#efd5b5] p-3 shadow-[inset_0_2px_10px_rgba(90,40,20,0.25)] lg:ml-auto lg:mr-0">
+        <div className="grid aspect-square grid-cols-4 grid-rows-4 gap-2.5 sm:gap-3">
+          {TILES.map((t, i) => (
+            <Door
+              key={t.day}
+              tile={t}
+              index={i}
+              isOpen={opened.includes(t.day)}
+              locked={t.day > currentDay}
+              isToday={t.day === currentDay}
+              onClick={() => handleOpen(t.day)}
+            />
+          ))}
+        </div>
       </div>
 
       <AnimatePresence>
