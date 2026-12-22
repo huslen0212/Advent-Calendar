@@ -4,8 +4,9 @@ import { AnimatePresence, motion } from "motion/react";
 import confetti from "canvas-confetti";
 import Image from "next/image";
 import Door from "./Door";
+import Puzzle from "./Puzzle";
 import { days } from "@/data/days";
-import { TILES } from "../../data/tiles";
+import { TILES } from "@/data/tiles";
 import { useOpened } from "./useOpened";
 import { useToday } from "./useToday";
 
@@ -52,6 +53,7 @@ export default function Calendar() {
         {content && (
           <motion.div
             key="overlay"
+            layoutRoot
             className="fixed inset-0 z-50 grid place-items-center bg-[#3a0509]/70 p-4 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -59,12 +61,13 @@ export default function Calendar() {
             onClick={() => setSelected(null)}
           >
             <motion.div
+              layoutScroll
               initial={{ scale: 0.6, rotate: -4, opacity: 0, y: 40 }}
               animate={{ scale: 1, rotate: 0, opacity: 1, y: 0 }}
               exit={{ scale: 0.85, opacity: 0, y: 20 }}
               transition={{ type: "spring", stiffness: 220, damping: 18 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-sm overflow-hidden rounded-[28px] bg-[#fbf0e6] text-center shadow-2xl"
+              className="relative max-h-[92svh] w-full max-w-sm overflow-y-auto rounded-[28px] bg-[#fbf0e6] text-center shadow-2xl"
             >
               <div className="tile tile-red-stripe h-3 rounded-none" />
 
@@ -76,10 +79,6 @@ export default function Calendar() {
                 >
                   ✕
                 </button>
-
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#9d1b27]/70">
-                  12-р сарын {content.day}
-                </p>
 
                 <motion.div
                   initial={{ scale: 0, rotate: -30 }}
@@ -94,19 +93,31 @@ export default function Calendar() {
                   {content.title}
                 </h2>
 
-                {content.image && (
-                  <Image
-                    src={content.image}
-                    alt={content.title}
-                    width={400}
-                    height={300}
-                    className="mt-4 w-full rounded-2xl object-cover shadow"
-                  />
-                )}
+                {content.game === "puzzle" && content.image ? (
+                  <div className="mt-4">
+                    <Puzzle
+                      src={content.image}
+                      ratio={content.ratio}
+                      message={content.message}
+                    />
+                  </div>
+                ) : (
+                  <>
+                    {content.image && (
+                      <Image
+                        src={content.image}
+                        alt={content.title}
+                        width={400}
+                        height={300}
+                        className="mt-4 w-full rounded-2xl object-cover shadow"
+                      />
+                    )}
 
-                <p className="mt-3 leading-relaxed text-[#3a1a1d]/85">
-                  {content.message}
-                </p>
+                    <p className="mt-3 leading-relaxed text-[#3a1a1d]/85">
+                      {content.message}
+                    </p>
+                  </>
+                )}
               </div>
             </motion.div>
           </motion.div>
