@@ -54,6 +54,7 @@ type Props = {
   isOpen: boolean;
   locked: boolean;
   isToday: boolean;
+  todayDateLabel: string;
   onClick: () => void;
 };
 
@@ -63,6 +64,7 @@ export default function Door({
   isOpen,
   locked,
   isToday,
+  todayDateLabel,
   onClick,
 }: Props) {
   const controls = useAnimationControls();
@@ -96,20 +98,38 @@ export default function Door({
   } as unknown as MotionStyle;
 
   function onMove(e: PointerEvent<HTMLDivElement>) {
-    if (e.pointerType === "touch") return;
     const r = e.currentTarget.getBoundingClientRect();
     px.set((e.clientX - r.left) / r.width - 0.5);
     py.set((e.clientY - r.top) / r.height - 0.5);
   }
 
-  function onEnter(e: PointerEvent<HTMLDivElement>) {
-    if (e.pointerType !== "touch") setHovered(true);
+  function onEnter() {
+    setHovered(true);
   }
 
-  function onLeave() {
+  function onLeave(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType === "touch") return;
     setHovered(false);
     px.set(0);
     py.set(0);
+  }
+
+  function onPointerDown(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "touch" || locked) return;
+    setHovered(true);
+    controls.start({
+      y: -4,
+      scale: 1.04,
+      transition: { type: "spring", stiffness: 300, damping: 18 },
+    });
+  }
+
+  function onPointerCancel(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "touch") return;
+    setHovered(false);
+    px.set(0);
+    py.set(0);
+    controls.start({ y: 0, scale: 1 });
   }
 
   function handleClick() {
@@ -136,6 +156,8 @@ export default function Door({
       onPointerMove={onMove}
       onPointerEnter={onEnter}
       onPointerLeave={onLeave}
+      onPointerDown={onPointerDown}
+      onPointerCancel={onPointerCancel}
       initial={{ opacity: 0, y: 20, scale: 0.92 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{
@@ -164,8 +186,11 @@ export default function Door({
               initial={{ scale: 0, rotate: -20 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ delay: 0.25, type: "spring", stiffness: 200 }}
-              className="block"
+              className="flex flex-col items-center gap-1"
             >
+              <span className="rounded-full bg-white/75 px-2 py-0.5 text-[10px] font-bold text-[#7d1520] shadow-sm sm:text-xs">
+                12-р сарын {tile.day}
+              </span>
               <motion.span
                 animate={
                   hovered
@@ -252,11 +277,11 @@ export default function Door({
         {isToday && !isOpen && !locked && (
           <motion.span
             aria-hidden
-            animate={{ y: [0, -5, 0], rotate: [0, 12, 0] }}
+            animate={{ y: [0, -4, 0] }}
             transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
-            className="absolute -right-1.5 -top-2 z-20 text-lg drop-shadow"
+            className="absolute -right-1.5 -top-3 z-20 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-[#7d1520] shadow-md sm:text-[10px]"
           >
-            ✨
+            Өнөөдөр · {todayDateLabel || `${tile.day}`}
           </motion.span>
         )}
 

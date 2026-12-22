@@ -10,12 +10,19 @@ import ScratchCards from "./ScratchCards";
 import { days } from "@/data/days";
 import { TILES } from "@/data/tiles";
 import { useOpened } from "./useOpened";
-import { useToday } from "./useToday";
+import { useToday, useTodayISO } from "./useToday";
 
 export default function Calendar() {
   const [opened, markOpened] = useOpened();
   const [selected, setSelected] = useState<number | null>(null);
   const currentDay = useToday();
+  const todayISO = useTodayISO();
+  const todayDateLabel = todayISO
+    ? (() => {
+        const [, month, day] = todayISO.split("-");
+        return `${Number(month)}-р сарын ${Number(day)}`;
+      })()
+    : "";
 
   function handleOpen(day: number) {
     if (day > currentDay) return;
@@ -45,6 +52,7 @@ export default function Calendar() {
               isOpen={opened.includes(t.day)}
               locked={t.day > currentDay}
               isToday={t.day === currentDay}
+              todayDateLabel={t.day === currentDay ? todayDateLabel : ""}
               onClick={() => handleOpen(t.day)}
             />
           ))}
@@ -94,6 +102,11 @@ export default function Calendar() {
                 <h2 className="text-2xl font-extrabold text-[#7d1520]">
                   {content.title}
                 </h2>
+                <p className="mt-1 text-sm font-bold text-[#9d1b27]/70">
+                  {todayISO && selected === currentDay
+                    ? todayDateLabel
+                    : `12-р сарын ${content.day}`}
+                </p>
 
                 {content.game === "puzzle" && content.image ? (
                   <div className="mt-4">
