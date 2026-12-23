@@ -6,6 +6,7 @@ import Image from "next/image";
 import Door from "./Door";
 import MemoryGame from "../games/MemoryGame";
 import Puzzle from "../games/Puzzle";
+import QuizGame from "../games/QuizGame";
 import ScratchCards from "../games/ScratchCards";
 import ThrowGame from "../games/ThrowGame";
 import { days } from "@/data/days";
@@ -131,6 +132,13 @@ export default function Calendar() {
                 ) : content.game === "throw" ? (
                   <div className="mt-4">
                     <ThrowGame message={content.message} />
+                  </div>
+                ) : content.game === "quiz" && content.quiz ? (
+                  <div className="mt-4">
+                    <QuizGame
+                      questions={content.quiz}
+                      message={content.message}
+                    />
                   </div>
                 ) : (
                   <>
