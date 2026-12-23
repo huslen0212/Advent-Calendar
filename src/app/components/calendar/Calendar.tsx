@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import confetti from "canvas-confetti";
 import Image from "next/image";
 import Door from "./Door";
+import Gladiolus from "../games/Gladiolus";
 import MemoryGame from "../games/MemoryGame";
 import Puzzle from "../games/Puzzle";
 import QuizGame from "../games/QuizGame";
@@ -139,6 +140,10 @@ export default function Calendar() {
                       questions={content.quiz}
                       message={content.message}
                     />
+                  </div>
+                ) : content.game === "flower" ? (
+                  <div className="mt-4">
+                    <Gladiolus message={content.message} />
                   </div>
                 ) : (
                   <>

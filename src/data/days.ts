@@ -3,7 +3,7 @@ export type DayContent = {
   title: string;
   message: string;
   image?: string;
-  game?: "puzzle" | "memory" | "scratch" | "throw" | "quiz";
+  game?: "puzzle" | "memory" | "scratch" | "throw" | "quiz" | "flower";
   ratio?: number;
   prizes?: { emoji: string; title: string; note?: string }[];
   quiz?: QuizQuestion[];
@@ -103,8 +103,9 @@ export const days: DayContent[] = [
   },
   {
     day: 30,
-    title: "Хайрын өдрүүд",
-    message: "Энэ жилийн хамгийн сайхан мөчүүдийг хамтдаа үүрээд явья 💖",
+    title: "Хайрдаа зориулсан цэцэг 💐",
+    message: "",
+    game: "flower",
   },
   {
     day: 31,
