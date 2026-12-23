@@ -13,8 +13,9 @@ export default function Gladiolus({ message }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvasElement = canvasRef.current;
-    if (!canvasElement) return;
+    const canvasFromRef = canvasRef.current;
+    if (!canvasFromRef) return;
+    const canvasElement: HTMLCanvasElement = canvasFromRef;
 
     const glContext = canvasElement.getContext("webgl", {
       antialias: true,
@@ -453,60 +454,6 @@ export default function Gladiolus({ message }: Props) {
         7200,
         200,
       );
-    }
-
-    function addBud(center: Vec3, axis: Vec3, L: number) {
-      const fr = frame(center, axis);
-      for (let i = 0; i < 9000; i++) {
-        const s = rand();
-        const th = rnd(0, TAU);
-        const seam = Math.cos(3 * th);
-        const rad =
-          0.24 *
-          L *
-          Math.pow(Math.sin(Math.PI * Math.pow(s, 0.66)), 0.74) *
-          (1 + 0.08 * seam);
-        const p = fr.pt([rad * Math.cos(th), rad * Math.sin(th), s * L]);
-        let n = fr.dir(norm([Math.cos(th), Math.sin(th), 0.22 - s * 0.45]));
-        if (n[2] < 0) n = n.map((x) => -x) as Vec3;
-        let c = mix3(
-          [0.32, 0.54, 0.2],
-          [0.88, 0.34, 0.48],
-          smooth(0.3, 0.9, s),
-        );
-        if (seam < -0.72) c = mix3(c, [0.24, 0.42, 0.16], 0.55);
-        const sh =
-          (0.32 +
-            0.8 *
-              Math.max(
-                0,
-                n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2],
-              )) *
-          rnd(0.85, 1.15);
-        put(
-          PTS,
-          p,
-          c.map((x) => Math.min(1, x * sh)) as Vec3,
-          [0, 0, 0],
-          rand(),
-          0,
-        );
-        if (i % 14 === 0) surfSamples.push(p);
-        if (i % 22 === 0) {
-          const d = fr
-            .dir(
-              norm([
-                Math.cos(th) + rnd(-0.4, 0.4),
-                Math.sin(th) + rnd(-0.4, 0.4),
-                rnd(-0.3, 0.5),
-              ]),
-            )
-            .map((x) => x * L * rnd(0.02, 0.05)) as Vec3;
-          const s = rand();
-          put(HAIR, p, [0.86, 0.88, 0.6], d, s, 0);
-          put(HAIR, p, [1, 0.98, 0.92], d, s, 1);
-        }
-      }
     }
 
     function addStem(a: Vec3, ctrl: Vec3, b: Vec3, rad: number) {
