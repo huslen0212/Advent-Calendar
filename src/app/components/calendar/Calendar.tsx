@@ -7,6 +7,7 @@ import Door from "./Door";
 import MemoryGame from "../games/MemoryGame";
 import Puzzle from "../games/Puzzle";
 import ScratchCards from "../games/ScratchCards";
+import ThrowGame from "../games/ThrowGame";
 import { days } from "@/data/days";
 import { TILES } from "@/data/tiles";
 import { useOpened } from "../hooks/useOpened";
@@ -126,6 +127,10 @@ export default function Calendar() {
                       prizes={content.prizes}
                       message={content.message}
                     />
+                  </div>
+                ) : content.game === "throw" ? (
+                  <div className="mt-4">
+                    <ThrowGame message={content.message} />
                   </div>
                 ) : (
                   <>

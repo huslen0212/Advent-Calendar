@@ -3,7 +3,7 @@ export type DayContent = {
   title: string;
   message: string;
   image?: string;
-  game?: "puzzle" | "memory" | "scratch";
+  game?: "puzzle" | "memory" | "scratch" | "throw";
   ratio?: number;
   prizes?: { emoji: string; title: string; note?: string }[];
 };
@@ -35,7 +35,7 @@ export const days: DayContent[] = [
       {
         emoji: "🚫",
         title: "Хоосон хэхэ",
-        note: "Хаана, юу идэхээ чи шийд!",
+        note: "Миний хайр азгүй байлаа хэхэ",
       },
       {
         emoji: "🍬",
@@ -51,9 +51,9 @@ export const days: DayContent[] = [
   },
   {
     day: 28,
-    title: "Зул сарын баярын мэнд",
-    message:
-      "Энэ өдрийн бялуу Хайрдаа дулаан үг, баяр баясгалан авчирна гэж найдаж байна 🎄",
+    title: "Цасан бөмбөг шидэх",
+    message: "Мундаг юм аа миний хайр 💖",
+    game: "throw",
   },
   {
     day: 29,
