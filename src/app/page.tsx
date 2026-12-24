@@ -3,6 +3,7 @@ import DoorsGate from "./components/calendar/DoorGate";
 import Progress from "./components/calendar/Progress";
 import SnowfallEffect from "./components/effects/SnowfallEffect";
 import AnimatedTitle from "./components/layout/AnimatedTitle";
+import Footer from "./components/layout/Footer";
 import Header from "./components/layout/Header";
 import Hero from "./components/layout/Hero";
 import { TILES } from "@/data/tiles";
@@ -29,12 +30,9 @@ export default function Home() {
 
             <Calendar />
           </div>
-
-          <footer className="mt-8 flex items-center justify-between text-sm font-semibold text-[#3a1a1d]/70">
-            <span>Хонгорзул-д зориулав 💖</span>
-            <span>© 2026</span>
-          </footer>
         </DoorsGate>
+
+        <Footer />
       </main>
     </>
   );
