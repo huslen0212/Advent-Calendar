@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 // Туршихдаа тоо тавина (жишээ нь 25 бол 25 хүртэл нээгдэнэ). Deploy хийхдээ null байх ёстой!
-const FORCE_DAY: number | null = null;
+const FORCE_DAY: number | null = 99;
 
 // Хаалгууд нээгдэх он
 const YEAR = 2026;
