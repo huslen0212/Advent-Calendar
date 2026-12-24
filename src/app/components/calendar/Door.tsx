@@ -138,7 +138,6 @@ export default function Door({
         x: [0, -5, 5, -3, 3, 0],
         transition: { duration: 0.4 },
       });
-      return;
     }
     onClick();
   }

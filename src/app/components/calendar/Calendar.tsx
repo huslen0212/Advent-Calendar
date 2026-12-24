@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import confetti from "canvas-confetti";
 import Image from "next/image";
@@ -16,11 +17,25 @@ import { TILES } from "@/data/tiles";
 import { useOpened } from "../hooks/useOpened";
 import { useToday, useTodayISO } from "../hooks/useToday";
 
+type Toast = { id: number; title: string; sub: string };
+
+const noop = () => () => {};
+
 export default function Calendar() {
   const [opened, markOpened] = useOpened();
   const [selected, setSelected] = useState<number | null>(null);
+  const [toast, setToast] = useState<Toast | null>(null);
+  const toastTimer = useRef<number | null>(null);
   const currentDay = useToday();
   const todayISO = useTodayISO();
+
+  // Portal-д document хэрэгтэй тул зөвхөн хөтөч дээр true болно
+  const mounted = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
+
   const todayDateLabel = todayISO
     ? (() => {
         const [, month, day] = todayISO.split("-");
@@ -28,8 +43,34 @@ export default function Calendar() {
       })()
     : "";
 
+  useEffect(() => {
+    return () => {
+      if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    };
+  }, []);
+
+  function showLockedToast(day: number) {
+    const left = currentDay > 0 && currentDay < 99 ? day - currentDay : null;
+    const sub =
+      left === 1
+        ? "Маргааш нээгдэнэ, хүлээгээрэй 💖"
+        : left && left > 1
+          ? `Дахиад ${left} хоног хүлээгээрэй 💖`
+          : "Жаахан хүлээгээрэй 💖";
+    const title = `🔒 ${day}-р хаалга 12-р сарын ${day}-нд нээгдэнэ`;
+
+    // id нь өмнөх toast-ын id + 1. Ингэснээр дахин дарах бүрт animation шинээр тоглоно
+    setToast((prev) => ({ id: (prev?.id ?? 0) + 1, title, sub }));
+
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 2800);
+  }
+
   function handleOpen(day: number) {
-    if (day > currentDay) return;
+    if (day > currentDay) {
+      showLockedToast(day);
+      return;
+    }
     if (!opened.includes(day)) {
       markOpened(day);
       confetti({
@@ -175,6 +216,35 @@ export default function Calendar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Түгжээтэй хаалгыг дарахад гарах toast */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {toast && (
+              <motion.div
+                key={toast.id}
+                role="status"
+                aria-live="polite"
+                className="pointer-events-none fixed inset-x-0 bottom-6 z-[70] flex justify-center px-4"
+                initial={{ opacity: 0, y: 40, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 24, scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 300, damping: 22 }}
+              >
+                <div className="max-w-sm rounded-2xl bg-[#3a0509]/95 px-5 py-3 text-center shadow-2xl ring-1 ring-amber-300/40 backdrop-blur">
+                  <p className="text-sm font-extrabold text-[#fbf0e6]">
+                    {toast.title}
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold text-amber-200/90">
+                    {toast.sub}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </>
   );
 }

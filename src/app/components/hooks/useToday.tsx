@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from "react";
 
-// Бүх нүдийг түр түгжихэд 24 гэж тавь. Огноогоор автоматаар нээх бол null болго.
-// const FORCE_DAY: number | null = 24;
+// Туршихдаа тоо тавина (жишээ нь 25 бол 25 хүртэл нээгдэнэ). Deploy хийхдээ null байх ёстой!
+const FORCE_DAY: number | null = null;
 
-const FORCE_DAY: number | null = 31;
+// Хаалгууд нээгдэх он
+const YEAR = 2026;
 
 const subscribe = () => () => {};
 
@@ -12,8 +13,7 @@ export function useTodayISO() {
     subscribe,
     () => {
       if (FORCE_DAY !== null) {
-        const year = new Date().getFullYear();
-        return `${year}-12-${String(FORCE_DAY).padStart(2, "0")}`;
+        return `${YEAR}-12-${String(FORCE_DAY).padStart(2, "0")}`;
       }
       const t = new Date();
       const year = t.getFullYear();
@@ -31,7 +31,9 @@ export function useToday() {
     () => {
       if (FORCE_DAY !== null) return FORCE_DAY;
       const t = new Date();
-      return t.getMonth() === 11 ? t.getDate() : 0;
+      if (t.getFullYear() > YEAR) return 99; // 2027 оноос хойш бүгд нээлттэй
+      if (t.getFullYear() < YEAR || t.getMonth() < 11) return 0; // 12-р сараас өмнө бүгд түгжээтэй
+      return t.getDate();
     },
     () => 0,
   );
