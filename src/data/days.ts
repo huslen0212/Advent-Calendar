@@ -3,10 +3,11 @@ export type DayContent = {
   title: string;
   message: string;
   image?: string;
-  game?: "puzzle" | "memory" | "scratch" | "throw" | "quiz" | "flower";
+  game?: "puzzle" | "memory" | "scratch" | "throw" | "quiz" | "flower" | "tree";
   ratio?: number;
   prizes?: { emoji: string; title: string; note?: string }[];
   quiz?: QuizQuestion[];
+  treeText?: string;
 };
 
 export type QuizQuestion = {
@@ -46,9 +47,9 @@ export const days: DayContent[] = [
         note: "Миний хайр азгүй байлаа хэхэ",
       },
       {
-        emoji: "🍬",
-        title: "Амттан авхуулах",
-        note: "Би дэлгүүр гарна",
+        emoji: "🫦",
+        title: "Хүссэнээрээ хазах",
+        note: "Хайрыгаа зөөлхөн хазаарай",
       },
       {
         emoji: "🍕",
@@ -109,7 +110,14 @@ export const days: DayContent[] = [
   },
   {
     day: 31,
-    title: "Шинэ жилийн мэнд",
-    message: "Шинэ жилийн өмнөх өдрөөр мөнгөлзөөнө! 🥂",
+    title: "Шинэ жилийн мэнд хүргэе!",
+    message:
+      "Хонгорзул-д зориулав,\n\n" +
+      "Хоёулаа өнгөрч буй 2026 онд маш их амжилтад хүрсэн гэж хайр нь бодож байна. Тусдаа гараад л, их удаан яриж бодож явдаг хамгийн том зүйлийнхээ ард гарж чадсандаа маш их баярлаж байна.\n\n" +
+      "2027 онд ч бид хоёулаа улам их амжилтанд хүрч, аз жаргалтай байх болно гэдэгт итгэлтэй байна. Хайр нь өөрийнхөө чадхаараа л advent calendar хийлээ хэхэ. Таалагдана байхаа гэж найдаж байна. Бас хайрдаа ууттай бэлэг бэлэглэнээ хэхэ.💖\n\n" +
+      "Хайр нь чамд маш их хайртай шүү. Чамайг үргэлж дэмжиж, чамд туслах болно. Чи миний хамгийн том аз жаргал юм. 💖\n\n" +
+      "",
+    game: "tree",
+    treeText: "ШИНЭ ЖИЛИЙН МЭНД ХҮРГЭЕ 2027",
   },
 ];

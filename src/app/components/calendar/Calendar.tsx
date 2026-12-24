@@ -5,6 +5,7 @@ import confetti from "canvas-confetti";
 import Image from "next/image";
 import Door from "./Door";
 import Gladiolus from "../games/Gladiolus";
+import LetterTree from "../games/LetterTree";
 import MemoryGame from "../games/MemoryGame";
 import Puzzle from "../games/Puzzle";
 import QuizGame from "../games/QuizGame";
@@ -144,6 +145,13 @@ export default function Calendar() {
                 ) : content.game === "flower" ? (
                   <div className="mt-4">
                     <Gladiolus message={content.message} />
+                  </div>
+                ) : content.game === "tree" ? (
+                  <div className="mt-4">
+                    <LetterTree
+                      text={content.treeText}
+                      message={content.message}
+                    />
                   </div>
                 ) : (
                   <>

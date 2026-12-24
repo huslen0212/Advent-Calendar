@@ -11,6 +11,10 @@ export function useTodayISO() {
   return useSyncExternalStore(
     subscribe,
     () => {
+      if (FORCE_DAY !== null) {
+        const year = new Date().getFullYear();
+        return `${year}-12-${String(FORCE_DAY).padStart(2, "0")}`;
+      }
       const t = new Date();
       const year = t.getFullYear();
       const month = String(t.getMonth() + 1).padStart(2, "0");
